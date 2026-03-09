@@ -1,0 +1,28 @@
+{
+  "name": "ysp-website",
+  "version": "1.0.0",
+  "description": "Youth Service Philippines official website and dashboard scaffold built with HTML, Tailwind CSS v4, vanilla JavaScript, and Supabase.",
+  "private": true,
+  "scripts": {
+    "build:env": "node scripts/build-env.js",
+    "build:vendor": "node scripts/copy-vendor.js",
+    "build:css": "npx @tailwindcss/cli -i ./assets/css/input.css -o ./assets/css/output.css --minify",
+    "watch:css": "npx @tailwindcss/cli -i ./assets/css/input.css -o ./assets/css/output.css --watch",
+    "build:site": "node scripts/prepare-dist.js",
+    "build": "npm run build:env && npm run build:vendor && npm run build:css && npm run build:site",
+    "dev": "npm run build:vendor && npm run build:env && npm run watch:css"
+  },
+  "keywords": [
+    "supabase",
+    "tailwindcss",
+    "vanilla-javascript",
+    "ysp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.98.0",
+    "@tailwindcss/cli": "^4.2.1",
+    "tailwindcss": "^4.2.1"
+  }
+}

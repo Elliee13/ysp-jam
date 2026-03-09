@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@source "../../public";
+@source "../js";
+
+@theme {
+  --font-sans: "Manrope", "Segoe UI", sans-serif;
+  --color-ysp-navy: #0b1245;
+  --color-ysp-gold: #f6d216;
+  --color-ysp-gold-soft: #fdf6cf;
+  --color-ysp-orange: #f38b22;
+  --color-ysp-red: #ff4d1f;
+  --color-ysp-ink: #1f2937;
+  --color-ysp-muted: #6b7280;
+  --color-ysp-surface: #fffdf7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #fffef9;
+    color: var(--color-ysp-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply min-h-screen;
+  }
+
+  .site-header {
+    @apply border-b;
+    border-color: color-mix(in oklab, var(--color-ysp-navy) 12%, white);
+    background: #fffef9;
+  }
+
+  .site-container {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-block {
+    @apply py-12 sm:py-14 lg:py-16;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold sm:text-4xl;
+    color: var(--color-ysp-navy);
+  }
+
+  .section-copy {
+    @apply max-w-2xl text-sm leading-7 sm:text-base;
+    color: var(--color-ysp-muted);
+  }
+
+  .surface-card {
+    @apply rounded-2xl border bg-white p-6;
+    border-color: color-mix(in oklab, var(--color-ysp-navy) 12%, white);
+    box-shadow: 0 10px 24px -18px rgba(11, 18, 69, 0.18);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white transition;
+    background: var(--color-ysp-navy);
+  }
+
+  .btn-primary:hover {
+    background: color-mix(in oklab, var(--color-ysp-navy) 88%, black);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border bg-white px-5 py-3 text-sm font-semibold transition;
+    border-color: color-mix(in oklab, var(--color-ysp-navy) 18%, white);
+    color: var(--color-ysp-navy);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-ysp-orange);
+    color: var(--color-ysp-red);
+  }
+
+  .pill-label {
+    @apply inline-flex rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em];
+    background: var(--color-ysp-gold-soft);
+    color: var(--color-ysp-navy);
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border bg-white px-4 py-3 text-sm outline-none transition;
+    border-color: color-mix(in oklab, var(--color-ysp-navy) 18%, white);
+    color: var(--color-ysp-ink);
+  }
+
+  .input-field::placeholder {
+    color: #9ca3af;
+  }
+
+  .input-field:focus {
+    border-color: var(--color-ysp-orange);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-ysp-gold) 24%, white);
+  }
+
+  .status-box {
+    @apply rounded-2xl border px-4 py-3 text-sm;
+  }
+
+  .status-info {
+    border-color: color-mix(in oklab, var(--color-ysp-gold) 45%, white);
+    background: #fff9de;
+    color: var(--color-ysp-navy);
+  }
+
+  .status-success {
+    border-color: color-mix(in oklab, var(--color-ysp-orange) 35%, white);
+    background: #fff2e7;
+    color: #9a3c12;
+  }
+
+  .status-error {
+    border-color: color-mix(in oklab, var(--color-ysp-red) 35%, white);
+    background: #fff0eb;
+    color: #b23016;
+  }
+
+  .brand-lockup {
+    @apply inline-flex items-center gap-3;
+    color: var(--color-ysp-navy);
+  }
+
+  .brand-logo {
+    @apply h-10 w-10 rounded-xl object-contain;
+  }
+
+  .brand-name {
+    @apply text-base font-bold;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-logo {
+    @apply h-20 w-20 rounded-2xl object-contain;
+  }
+}

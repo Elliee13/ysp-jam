@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Membership Registration | Youth Service Philippines</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/output.css" />
+  </head>
+  <body class="page-shell">
+    <main class="section-block">
+      <div class="site-container grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div class="space-y-4">
+          <a href="/index.html" class="btn-secondary">Go Back</a>
+          <h1 class="section-title">Membership Registration</h1>
+          <div class="hidden" data-membership-status></div>
+        </div>
+        <form class="surface-card space-y-4" data-membership-form>
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700" for="membership-full-name">Full name</label>
+            <input class="input-field" id="membership-full-name" name="full_name" type="text" required />
+          </div>
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700" for="membership-email">Email address</label>
+            <input class="input-field" id="membership-email" name="email" type="email" required />
+          </div>
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700" for="membership-preferred-chapter">Preferred chapter</label>
+            <input class="input-field" id="membership-preferred-chapter" name="preferred_chapter" type="text" required />
+          </div>
+          <button type="submit" class="btn-primary w-full" data-membership-submit>Submit</button>
+        </form>
+      </div>
+    </main>
+    <script src="/assets/vendor/supabase.js"></script>
+    <script src="/assets/js/env.js"></script>
+    <script type="module" src="/assets/js/membership.js"></script>
+  </body>
+</html>
